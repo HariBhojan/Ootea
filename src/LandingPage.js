@@ -3,19 +3,13 @@ import { Link } from "react-router-dom";
 import "./LandingPage.css"; // Import the CSS file
 
 // Import the tea estate images
-import teaEstate1 from "./tea-estate-1.jpg";
-import teaEstate2 from "./tea-estate-2.jpg";
-import teaEstate3 from "./tea-estate-3.jpg";
-
-// Import tea product images
-import blackTeaImg from "./black-tea.webp";
-import masalaTeaImg from "./masala-tea.png";
-import whiteTeaImg from "./white-tea.png";
+import teaEstate1 from "./tea-estate-inspired.png";
+import teaEstate2 from "./tea-estate-landscape1.png";
 
 function LandingPage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const backgroundImages = [teaEstate1, teaEstate2, teaEstate3];
+  const backgroundImages = [teaEstate1, teaEstate2];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -28,11 +22,11 @@ function LandingPage() {
   }, [backgroundImages.length]);
 
   const teas = [
-    { name: "Black Tea", price: "₹250 per 250g", image: blackTeaImg },
-    { name: "Green Tea", price: "₹300 per 250g", image: null },
-    { name: "White Tea", price: "₹450 per 250g", image: whiteTeaImg },
-    { name: "Masala Chai", price: "₹200 per 250g", image: masalaTeaImg },
-    { name: "Herbal Tea", price: "₹350 per 250g", image: null },
+    { name: "Black Tea", price: "₹250 per 250g" },
+    { name: "Green Tea", price: "₹300 per 250g" },
+    { name: "White Tea", price: "₹450 per 250g" },
+    { name: "Masala Chai", price: "₹200 per 250g" },
+    { name: "Herbal Tea", price: "₹350 per 250g" },
   ];
 
   return (
@@ -61,11 +55,17 @@ function LandingPage() {
       {/* History Section */}
       <section className="history">
         <h2>History of Tea</h2>
+        <h3>Origin of Tea</h3>
         <p>
-          Tea has a rich history dating back thousands of years. Originating in
-          China, it spread across Asia and eventually to Europe and the rest of
-          the world. In India, the Nilgiri hills of Ooty became famous for their
-          unique tea plantations, producing aromatic blends cherished worldwide.
+          Tea originated in ancient China over 4,000 years ago, initially consumed for its medicinal properties before becoming a beloved beverage. The tradition of tea drinking spread gradually through Asia via trade routes and cultural exchanges. From China, tea cultivation and culture reached Japan, India, and eventually the Western world, fundamentally shaping global beverages and social customs.
+        </p>
+        <h3>Indian Tea</h3>
+        <p>
+          India stands as one of the world's largest tea producers and consumers. Tea cultivation in India began during the British colonial period in the 19th century, transforming vast regions into thriving tea gardens. Indian teas, including Assam, Darjeeling, and the prized teas of Tamil Nadu, are renowned for their distinctive flavors and robust character, contributing significantly to India's economy and cultural heritage.
+        </p>
+        <h3>Ooty Tea</h3>
+        <p>
+          Ooty, nestled in the Nilgiri Hills of Tamil Nadu, is one of India's most prestigious tea-growing regions. The cool climate and high altitude of this region produce some of the finest teas in the world, known for their delicate floral notes and exceptional quality. Ooty tea plantations are verdant landscapes that not only produce world-class tea but also represent the rich agricultural heritage and natural beauty of South India.
         </p>
       </section>
 
@@ -77,15 +77,6 @@ function LandingPage() {
             <div
               key={index}
               className="tea-card"
-              style={
-                tea.image
-                  ? {
-                      backgroundImage: `url(${tea.image})`,
-                      backgroundSize: "cover",
-                      backgroundPosition: "center",
-                    }
-                  : {}
-              }
             >
               <div className="tea-card-overlay">
                 <h3>{tea.name}</h3>

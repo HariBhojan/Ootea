@@ -48,22 +48,23 @@
 
 .tea-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
 }
 
 .tea-card {
   border: 1px solid #ccc;
   border-radius: 8px;
-  padding: 20px;
+  padding: 10px;
   text-align: center;
   position: relative;
   transition: transform 0.3s ease;
   overflow: hidden;
-  height: 300px;
+  height: 180px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: #f9f9f9;
 }
 
 .tea-card:hover {
@@ -71,8 +72,8 @@
 }
 
 .tea-card-overlay {
-  background: rgba(255, 255, 255, 0.95);
-  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 15px;
   border-radius: 8px;
   width: 100%;
   text-align: center;
@@ -81,9 +82,9 @@
 }
 
 .tea-card-overlay h3 {
-  margin: 10px 0;
+  margin: 5px 0;
   color: #2e7d32;
-  font-size: 1.3rem;
+  font-size: 1.1rem;
 }
 
 .tea-price {
@@ -91,7 +92,8 @@
   transition: opacity 0.3s ease;
   font-weight: bold;
   color: #2e7d32;
-  margin: 10px 0;
+  margin: 5px 0;
+  font-size: 0.9rem;
 }
 
 .buy-btn-link {
